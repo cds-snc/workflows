@@ -6,9 +6,9 @@ jobs:
   shellcheck:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
     - name: Shellcheck
-      run: docker run --rm -v "$PWD:/mnt" koalaman/shellcheck:v0.8.0 ./**/*.sh
+      run: docker run --rm -v "$PWD:/mnt" koalaman/shellcheck@sha256:4c4427336d2b4bdb054a1e97396fa2e9ca0c329a1f43f831b99bcaae4ac24fcd ./**/*.sh
 
 
 

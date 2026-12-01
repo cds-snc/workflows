@@ -42,10 +42,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Terraform tools
-        uses: cds-snc/terraform-tools-setup@v1
+        uses: cds-snc/terraform-tools-setup@cc15ce9039f6c37c592fb9930b70466b229d2e9b # v1
 
       - name: Setup OpenTofu
         if: ${{ inputs.open_tofu_version }}
@@ -55,7 +55,7 @@ jobs:
 
       - name: Run drift detection
         id: drift-detect
-        uses: cds-snc/terraform-plan@v3
+        uses: cds-snc/terraform-plan@39b0058bcf977fbd8b067b84d5a9f6165e356c32 # v3
         with:
           directory: ${{ inputs.directory }}
           allow-failure: ${{ inputs.allow_failure }}
@@ -68,7 +68,7 @@ jobs:
 
       - name: Post drift data to Slack
         if: always()
-        uses: slackapi/slack-github-action@v1.28.0
+        uses: slackapi/slack-github-action@fcfb566f8b0aab22203f066d80ca1d7e4b5d05b3 # v1
         with:
           webhook: ${{ inputs.slack_webhook }}
           webhook-type: incoming-webhook

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "regex"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep GitHub Action refs up to date (including SHA-pinned actions)",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github actions"
+    },
+    {
+      "description": "Keep workflow Docker digests up to date",
+      "matchManagers": [
+        "regex"
+      ],
+      "groupName": "workflow docker images"
+    }
+  ],
+  "regexManagers": [
+    {
+      "description": "Update shellcheck Docker digest used in workflow run command",
+      "fileMatch": [
+        "^\\.github/workflows/shellcheck\\.yml$"
+      ],
+      "matchStrings": [
+        "(?<depName>koalaman/shellcheck)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}
